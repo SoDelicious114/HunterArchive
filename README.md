@@ -1,5 +1,7 @@
 # 猎人档案 · HunterArchive
 
+[**下载 1.6 Windows x64 便携版**](https://github.com/SoDelicious114/HunterArchive/releases/download/v1.6.0/HunterArchive-1.6-Windows-x64.zip)　·　[版本说明与校验值](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.0)　·　[使用手册](readme.txt)
+
 《怪物猎人：荒野》Steam 版中文存档工具，适用于 Windows x64。可以在写入前检查更改、备份本地进度，并在需要时还原。
 
 ## 下载与使用
