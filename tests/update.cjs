@@ -75,3 +75,15 @@ test('试运行未确认仍回退上版，恢复随附版本保留已下载文�
  const stable=cache.select();assert.equal(stable.version,'1.7.0');
  cache.reset();assert.equal(cache.select().version,'1.6.1');assert(fs.existsSync(stable.dir))
 });
+
+
+test('已回退的版本再次安装时逐字匹配已签名缓存',t=>{
+ const {cache,app,bytes}=setup(t);
+ cache.install(bytes,'1.7.0','1.6.1');
+ cache.select();cache.reset();
+ fs.writeFileSync(path.join(app,'ui.js'),'verified-content');
+ const replacement=bundle(app,privateKey);
+ cache.install(replacement,'1.7.0','1.6.1');
+ const chosen=cache.select();
+ assert.equal(fs.readFileSync(path.join(chosen.dir,'ui.js'),'utf8'),'verified-content')
+});

@@ -59,7 +59,7 @@ function store(root,base,key=releaseKey){
   fs.mkdirSync(root,{recursive:true});
   const dest=folder(v);
   if(fs.existsSync(dest)){
-   try{checked(v)}
+   try{checked(v);check(fs.readFileSync(path.join(dest,'signed.hau')).equals(bytes))}
    catch{fs.renameSync(dest,path.join(root,'corrupt-'+crypto.randomUUID()))}
   }
   if(!fs.existsSync(dest)){

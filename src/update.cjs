@@ -7,11 +7,31 @@ function allowed(url){
  const u=new URL(url);
  return !u.username&&!u.password&&!u.port&&u.protocol==='https:'&&['api.github.com','github.com','release-assets.githubusercontent.com','objects.githubusercontent.com','github-releases.githubusercontent.com'].includes(u.hostname)
 }
+// 独立的内存会话使用系统网络设置。保留主界面的所有联网限制，并逐次限制更新请求的目标域名。
+let network;
+async function connect(url,signal){
+ const headers={'User-Agent':'HunterArchive-Windows','Accept':'*/*','Cache-Control':'no-cache'};
+ if(process.versions.electron){
+  if(!network){
+   network=require('electron').session.fromPartition('hunter-release-network',{cache:false});
+   network.setPermissionRequestHandler((_wc,_permission,cb)=>cb(false));
+   network.webRequest.onBeforeRequest((details,cb)=>{
+    try{cb({cancel:!allowed(details.url)})}catch{cb({cancel:true})}
+   })
+  }
+  try{
+   const res=await network.fetch(url,{signal,headers,redirect:'follow',credentials:'omit',cache:'no-store'});
+   if(res.ok||![502,503,504].includes(res.status))return res;
+   await res.body?.cancel()
+  }catch(e){if(signal.aborted)throw e}
+ }
+ return fetch(url,{signal,headers,redirect:'manual'})
+}
 async function download(url,limit,signal,progress=()=>{}){
  for(let i=0;i<5;i++){
   check(allowed(url),'更新地址不受信任。');
   let response;
-  try{response=await fetch(url,{signal,redirect:'manual',headers:{'User-Agent':'HunterArchive-Windows','Accept':'*/*','Cache-Control':'no-cache'}})}
+  try{response=await connect(url,signal)}
   catch{throw Error('暂时无法连接 GitHub，请检查网络或稍后重试。')}
   if([301,302,303,307,308].includes(response.status)){
    await response.body?.cancel();url=new URL(response.headers.get('location'),url).href;continue

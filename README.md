@@ -1,12 +1,12 @@
 # 猎人档案 · HunterArchive
 
-[**下载 1.6.1 Windows x64 便携版**](https://github.com/SoDelicious114/HunterArchive/releases/download/v1.6.1/HunterArchive-1.6.1-Windows-x64.zip)　·　[版本说明与校验值](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.1)　·　[使用手册](readme.txt)
+[**下载 1.6.2 Windows x64 便携版**](https://github.com/SoDelicious114/HunterArchive/releases/download/v1.6.2/HunterArchive-1.6.2-Windows-x64.zip)　·　[版本说明与校验值](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.2)　·　[使用手册](readme.txt)
 
 《怪物猎人：荒野》Steam 版中文存档工具，适用于 Windows x64。可以在写入前检查更改、备份本地进度，并在需要时还原。
 
 ## 下载与使用
 
-在仓库的 **Releases** 打开 **v1.6.1**，下载 **HunterArchive-1.6.1-Windows-x64.zip**。完整解压后运行 `猎人档案.exe`，保留同目录的运行库、`resources` 和 `locales`。程序未做代码签名。GitHub 自动生成的 Source code 压缩包仅供开发使用。
+在仓库的 **Releases** 打开 **v1.6.2**，下载 **HunterArchive-1.6.2-Windows-x64.zip**。完整解压后运行 `猎人档案.exe`，保留同目录的运行库、`resources` 和 `locales`。程序未做代码签名。GitHub 自动生成的 Source code 压缩包仅供开发使用。
 
 1. 退出游戏并等待 Steam 云同步结束。先独立备份整个 `win64_save` 文件夹。
 2. 启动工具。只找到一个存档目录时会自动读取。多个账号或未找到时，请在「设置与存档」手动选择 `Steam/userdata/<账号>/2246340/remote/win64_save`。
@@ -19,7 +19,8 @@
 
 从 1.6.1 开始，打开 **设置与存档 → 检查更新**，阅读版本说明，再点 **下载并校验 → 立即重启**。更新无需登录 GitHub，也不需要加载存档。更新只在手动检查时访问 GitHub，未保存的修改需要先处理。
 
-- **正在用 1.6 或更早版本**　请先完整解压一次 1.6.1 便携包并运行新版程序。原来的程序没有内置更新入口。[下载旧版 1.6](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.0)
+- **正在使用 1.6 或更早版本**　请先完整解压一次 1.6.2 便携包并运行新版程序。早期版本没有内置更新入口。
+- **1.6.1 能查到更新但无法下载**　请在浏览器下载最新的完整 ZIP。1.6.2 优先使用 Windows 系统网络设置，并核对更新缓存是否与本次签名包一致。
 - **从 1.6.1 开始**　同一运行库下只需下载签名应用包，软件会检查 GitHub 返回的 SHA-256 和内置公钥对应的 Ed25519 签名。请勿手动运行 `.hau` 文件。
 - **启动与回退**　更新版本按程序所在路径分别保存在 `%LOCALAPPDATA%\HunterArchive\versions`。新版界面成功启动后才正式启用。可以在设置中恢复随附版本。更换程序路径或升级运行库时，请使用完整便携包。
 
