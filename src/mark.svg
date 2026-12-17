@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs><linearGradient id="a" x2=".85" y2="1"><stop stop-color="#245477"/><stop offset=".6" stop-color="#142d49"/><stop offset="1" stop-color="#101928"/></linearGradient><linearGradient id="b" x2=".3" y2="1"><stop stop-color="#fff6df"/><stop offset=".55" stop-color="#ebca8b"/><stop offset="1" stop-color="#b78951"/></linearGradient></defs>
+<rect x="4" y="4" rx="57" width="248" height="248" fill="url(#a)"/><rect x="8" y="8" rx="53" width="240" height="240" fill="none" stroke="#fff" opacity=".2" stroke-width="3"/>
+<g fill="url(#b)"><path d="M128 33l14 36-14 34-14-34Z"/><g id="wing"><path d="M38 46l60 41 28 48-25-16-23 1 19 13 25 10 3 54-17-13-9-27-34-17 3 20-23-29 13-21 25-3-30-18Z"/><path d="M35 96l22 7-16 13Zm22 67l34 16 33 31v9l-35-19Z"/></g><use href="#wing" transform="translate(256,0) scale(-1,1)"/></g></svg>

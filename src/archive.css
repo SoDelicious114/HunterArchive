@@ -1,0 +1,28 @@
+nav button{height:clamp(30px,4.18vh,40px)}nav .navcap{margin-top:clamp(9px,1.65vh,18px)}
+.slotLead{margin:3px 0 23px}.slotLead small,.slotID span,.realHead small,.ribbon small{display:block;margin-top:5px}
+.slotCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.slotPane{padding:21px;display:flex;flex-direction:column;min-width:0;border:1px solid transparent;gap:10px}
+.slotPane.current{border-color:color-mix(in srgb,var(--blue) 42%,transparent);background:linear-gradient(153deg,var(--hover),transparent 54%),var(--card)}
+.slotTag{font-size:13px;font-weight:610;color:var(--sub);letter-spacing:1px}.slotPane.current .slotTag{color:var(--blue)}
+.slotID{text-align:center;padding:15px 0 6px}.slotID h2{font-size:24px;margin-top:12px}.slotID span{font-size:13px;color:var(--sub)}
+.slotID .weapon{display:grid;place-items:center;height:68px;width:68px;background:linear-gradient(140deg,#203c5e,#122333);color:#f3cd8d;margin:auto;border-radius:21px;box-shadow:0 5px 15px #12294222;transform:none}.slotID .weapon svg{height:46px;width:46px}
+.slotMeta{margin:3px 0 10px}.slotMeta p{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.slotMeta b{color:var(--fg);font-weight:550}
+.blankSlot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;flex:1;padding:24px 8px;color:var(--sub);min-height:243px}
+.blankSlot p,.copyNote p,.realHead p{font-size:13px;line-height:1.75}.copyNote{display:flex;gap:16px;align-items:center;padding:20px;margin-top:21px}.copyNote p{margin-top:5px}.danger{color:#e4564e}
+.realHead{display:flex;align-items:center;gap:25px;padding:14px 20px 14px 14px;margin-bottom:21px}.realShot{width:42%;min-width:265px;min-height:170px;max-height:218px;aspect-ratio:16/9;overflow:hidden;border-radius:13px;position:relative;background:var(--fade);color:var(--sub);padding:0}
+.realShot img,.photoStrip img,.miniPhotos img,.colorLine img{width:100%;height:100%;object-fit:cover;display:block}
+.realShot img+svg{position:absolute;right:12px;bottom:12px;color:white;filter:drop-shadow(0 0 4px black)}.realHead h2{font-size:23px;margin:4px 0}.realHead .row{margin-top:16px}
+.codeForm{padding:19px 23px}.codeForm h2{font-size:18px}.codeForm .row{gap:10px;margin:15px 0 10px}.codeForm input{flex:1;letter-spacing:1.5px;font-weight:580;min-width:170px}.codeForm input::placeholder{letter-spacing:normal;font-weight:400}
+.galleryTitle{margin:24px 0 14px}.photoStrip,.miniPhotos{display:flex;gap:12px;overflow:auto}.photoStrip button,.miniPhotos button{padding:0;display:block;overflow:hidden;position:relative;background:var(--fade);flex:0 0 calc(25% - 9px);border-radius:14px;aspect-ratio:16/9}
+.photoStrip button div,.miniPhotos button div{width:100%;height:100%}.photoStrip small{position:absolute;bottom:0;left:0;padding:20px 11px 7px;background:linear-gradient(transparent,#111926cf);width:100%;text-align:left;color:white;font-size:11px}
+.lookcards{display:grid;gap:13px;grid-template-columns:repeat(4,minmax(0,1fr))}.facecard{display:block;text-align:left;padding:15px}.colorLine{display:flex;align-items:center;min-height:35px;margin-bottom:12px;overflow:hidden}
+.colorLine i{display:block;margin-right:-4px;height:30px;width:30px;box-shadow:inset 0 0 0 1px #0001;border-radius:50%;border:2px solid var(--card)}
+.colorLine img{aspect-ratio:16/9;max-height:132px;object-fit:cover;border-radius:10px}
+.lookline,.previewTop{display:flex;align-items:center;justify-content:space-between;gap:7px}.facecode{font-family:Consolas,"Microsoft YaHei UI",monospace;font-size:14px;letter-spacing:1px;user-select:text}.facecard>.facecode{font-size:12px;display:block;margin-top:4px}.previewTop{margin-bottom:13px;flex-wrap:wrap}
+.miniPhotos{margin:12px 0 0;gap:8px}.miniPhotos button{flex-basis:97px;border:2px solid transparent;border-radius:9px}.miniPhotos .sel{border-color:var(--blue)}
+.panImage{height:min(42vh,430px);overflow:auto;background:#0b1019;border-radius:14px;touch-action:none;cursor:grab}.panImage:active{cursor:grabbing}.panImage img{display:block;object-fit:contain;max-width:none;width:100%;height:100%}.panBar{margin:6px 0 0}
+.webNote{display:block;margin-top:5px}.noShot{text-align:center;background:var(--fade);padding:26px;border-radius:14px}.noShot .colorLine{justify-content:center}.noShot h3{margin:0 0 7px}
+.lookValues{margin-top:14px}.lookValues summary{cursor:pointer;color:var(--blue);font-size:13px}.lookValues>div{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+@media(max-width:1100px){.slotCards{gap:12px}.slotPane{padding:14px}.slotPane button{font-size:13px;padding-inline:6px}.realHead{gap:16px}.realHead button{font-size:13px}.lookcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:760px){nav .navcap{margin-top:6px;margin-bottom:2px}.brand{padding-block:15px}.slotID{padding:6px 0}.slotMeta p{padding:6px 0}.slotID .weapon{height:54px;width:54px}.slotID h2{font-size:20px}}
+

@@ -1,0 +1,17 @@
+.nameSub,.nameLine,.nameCaption,.nameHelp,.nameInput{display:flex;align-items:center}
+.nameSub{gap:12px;color:var(--sub);font-size:13px;margin-bottom:7px}.nameLine{padding:11px 0;gap:13px;border-bottom:1px solid var(--line)}.nameLine:last-child{border:0}
+.nameLine .glyph{width:43px;height:43px;border-radius:14px}
+.nameField{min-width:0;flex:1}.nameCaption{justify-content:space-between;gap:8px;margin-bottom:5px}
+.sheet .nameCaption label{margin:0;flex:none;font-size:14px}.nameCaption small{max-width:69%}
+.nameInput{position:relative}.sheet .nameInput input{padding:9px 76px 9px 12px;font-size:15px;line-height:1.35}.nameInput small{position:absolute;right:11px;pointer-events:none;font-size:12px;font-variant-numeric:tabular-nums}
+.nameLine.altered label,.nameLine.altered .icon,.nameLine.altered .nameInput small{color:var(--blue)}
+.nameError{display:none}.nameField.bad .nameError{display:block;font-size:12px;color:#dc5048;margin-top:5px}.nameField.bad input{border-color:#d65c56}.nameField.bad .nameInput small{color:#dc5048}
+.nameHelp{color:var(--sub);font-size:12px;gap:9px;padding:12px 14px;background:var(--fade);line-height:1.65;border-radius:12px;margin-top:6px}
+.hero .editNames{margin-left:0;gap:6px;align-self:center;color:#fff;border:1px solid #ffffff40;font-size:13px;font-weight:540;backdrop-filter:blur(16px);background:#0c16275c;padding:6px 10px}.hero .editNames:hover{background:#ffffff38}
+.hero .identity{max-width:100%;gap:11px}.hero .identity h2{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:40vw}.hero .identity .hr{flex:none}
+.hero .identity h2.longName{font-size:clamp(22px,2.15vw,35px);letter-spacing:.35px}
+.hero .companions{max-width:100%}.companions span{max-width:24vw;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.slotPane .slotRename{padding:5px 9px;gap:5px;font-size:12px}.slotPane .slotTag{white-space:nowrap}.copyAs{margin-bottom:7px}
+@media(max-width:1100px){.hero .identity h2{max-width:37vw}.slotPane .slotRename{padding:4px 5px}.slotRename svg{width:14px}}
+@media(max-height:740px){.nameLine{padding:7px 0}.sheet .nameInput input{padding-block:7px}.nameHelp{padding-block:8px}.nameRows .nameLine .glyph{height:39px;width:39px}}
+

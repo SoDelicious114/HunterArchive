@@ -1,0 +1,77 @@
+.hBanner{min-height:150px;display:flex;align-items:center;gap:22px;justify-content:space-between;overflow:hidden;background:linear-gradient(90deg,#101e32ea 0%,#1424389e 25%,#1424380d 64%,#071a2e33),url(hunt.png) center 48% /cover;border-radius:21px;padding:20px 25px;color:#fff;box-shadow:0 5px 13px #17315815}
+.hID{min-width:0;display:flex;align-items:flex-start;flex-direction:column;flex:1}
+.hID>small{font-size:11px;letter-spacing:1.8px;color:#f5d19e;font-weight:600}
+.hID>b{display:block;font-weight:650;font-size:30px;max-width:100%;margin:6px 0}
+.hBanner .hName{font-size:13px;padding:6px 10px;max-width:100%;border-radius:9px;background:#ffffff24;color:white}
+.hBanner .hName:hover{background:#ffffff42}
+.hBadges{display:flex;gap:0;padding:12px 4px;border:1px solid #fffa;border-color:#ffffff34;background:#101c2d9e;backdrop-filter:blur(22px);border-radius:15px}
+.hBadges .hBadge{display:flex;align-items:center;gap:11px;border-radius:0;padding:4px 19px;text-align:left;font-variant-numeric:tabular-nums}
+.hBadge+.hBadge{border-left:1px solid #ffffff38}
+.hBadge:hover{color:#ffdfa1}
+.hBadge svg{color:#ffe1aa}
+.hBadge b{font-weight:630;font-size:18px;display:block}
+.hBadge small{display:block;color:#efefef;font-size:11.5px;margin-top:3px}
+.hTabs{margin-top:20px}
+.hTabs button{padding-inline:14px}
+.hTools{gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.hTools .find{min-width:162px}
+.hTools button{font-size:13px;height:39px}
+.hTools select{max-width:135px}
+.hHint{display:flex;align-items:center;gap:12px;margin:10px 1px;min-height:32px}
+.hHint>small:first-child{flex:1;line-height:1.55}
+.hHint>small+small{white-space:nowrap}
+.hHint .row{gap:3px}
+.hLine{display:grid;grid-template-columns:1.25fr 1.2fr 1.2fr 1fr 25px;align-items:center;text-align:right;gap:17px;padding:12px 21px;border-radius:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.hLine.rHead{font-size:12px;background:var(--fade)}
+.hLine>svg{margin-left:auto;color:var(--mut)}
+.hLine>:first-child{text-align:left}
+.hLine+.hLine{border-top:1px solid var(--line)}
+.hLine:hover:not(.rHead):not(:disabled){background:var(--hover)}
+.hLine:disabled{opacity:.7}
+.hSize{white-space:nowrap}
+.hSize small{display:block;margin-top:2px;font-size:11px;color:var(--mut)}
+.hSize svg{color:#cc903c;margin-right:6px;vertical-align:-1px}
+.hGold{border-radius:9px;display:inline-flex;align-items:center;gap:6px;color:#a26913;background:#f4b33820;font-weight:600;padding:5px 10px;font-size:12px}
+.night .hGold{color:#ffcd75}
+.hChosen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.hChosen button{display:block;text-align:left;padding:12px 14px;min-width:0}
+.hChosen b{display:block;max-width:100%;margin-top:6px;font-size:13px}
+.hChosen button:hover{color:var(--blue)}
+#hResults .entry .light{padding:7px 14px;font-size:13px}
+#hResults .entry .grow small{margin-top:3px}
+.hType{font-size:11px;color:var(--sub);margin-left:10px}
+.hBatch{margin-top:11px;max-height:45vh;overflow:auto;background:var(--fade);padding:6px 15px;border-radius:11px}
+.hBatch .between{padding:9px 0;font-size:13px}
+.hBatch .between+.between{border-top:1px solid var(--line)}
+.hBatch span{color:var(--sub)}
+.hNumeric::-webkit-inner-spin-button{display:none}
+.hPicks{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:18px}
+.hPicks .wordList{margin-top:9px;box-shadow:none;background:var(--fade);padding:5px;border-radius:13px}
+.hPicks option{padding:7px 9px;border-radius:7px}
+.hPicks option:checked{background:var(--blue);color:var(--card)}
+.hPhrase{display:flex;justify-content:center;align-items:center;background:linear-gradient(108deg,#142740ef,#263c5ebd),url(hunt.png) center 39% /cover;border-radius:14px;color:#ffe3ae;font-size:23px;min-height:86px;margin-top:5px;padding:15px;letter-spacing:2px;text-align:center;font-weight:600}
+@media(max-width:1120px){
+ .hBadge svg{display:none}
+ .hBadges .hBadge{padding:5px 12px}
+ .hBadge b{font-size:16px}
+ .hTabs button{padding-inline:8px}
+ .hTools{gap:6px}.hTools button{padding:8px 10px}.hTools .find{min-width:137px}
+ .hLine{gap:10px;padding:12px}
+}
+@media(max-height:910px){nav button{height:34px}nav .navcap{margin-top:10px}}
+@media(max-height:810px){nav button{height:31px}nav .navcap{margin-top:8px}}
+
+
+
+.hTabs .hAll{margin-left:auto;color:var(--blue);background:var(--hover);font-weight:620}
+.hTabs .hAll:hover{background:var(--blue);color:var(--card)}
+.hBundle section{border-top:1px solid var(--line);padding:10px 1px}
+.hBundle .between input{width:17px;height:17px;accent-color:var(--blue)}
+.hBundle .between label{margin:0;flex:1;cursor:pointer;font-size:14px}
+.hBundle .between small{display:block;font-weight:400}
+.hBundle .between b,#hTotal{color:var(--blue);font-size:14px}
+.hBundle .rDetails{margin:4px 0 0 27px}
+.hBundle .rDetails[open]{max-height:190px;overflow-y:auto;background:var(--fade);border-radius:9px;padding:10px 14px}
+@media(max-width:1200px){.hTabs button{padding-inline:8px}.hTabs{gap:2px}}
+@media(max-width:1040px){.hTabs button{font-size:12px;padding-inline:7px}}
+

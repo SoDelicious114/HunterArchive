@@ -1,0 +1,21 @@
+nav button{height:clamp(32px,4.5vh,41px)}
+@media(max-height:790px){.navcap{margin-top:10px;margin-bottom:3px}.brand{height:77px}.foot{padding-top:8px;padding-bottom:8px}}
+.bench{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(93deg,#111c2cee 5%,#1c263ec9 29%,#20345320 71%,#0a172eab),url("hunt.png") 50% 49%/cover;color:white;border-radius:var(--radius);padding:20px 26px;margin-bottom:19px;box-shadow:var(--shadow);min-height:134px}
+.bench small{display:block;color:#e8d5ad;font-size:11px;letter-spacing:1.6px;font-weight:630}.bench h2{margin:3px 0;font-size:26px;letter-spacing:1px}.bench p{font-size:13px;color:#e1e9f7}
+.capacity{text-align:right;font-size:14px;color:#e4e8f4}.capacity b{font-size:24px;color:white}.capacity small{color:white;letter-spacing:1px}
+.wm{min-width:125px;text-align:right;padding-right:12px}.wm small,.face-row small,.portrait-head small,.ribbon small{display:block}.wm b{font-weight:500}
+.forge-list .entry{min-height:76px}.forge-list .weapon,.ribbon .weapon{width:44px;height:44px;flex:none;display:grid;place-items:center;margin:0;border-radius:13px;background:color-mix(in srgb,#d79b54 14%,var(--card));color:#bb853c}
+.forge-list .weapon svg,.ribbon .weapon svg{height:34px}
+.ribbon,.portrait-head,.portrait-head>div{display:flex;align-items:center;gap:14px}
+.ribbon{padding:14px 16px;border-radius:14px;background:var(--fade);margin-bottom:12px}.ribbon small{margin-top:3px}
+.forge-grid{display:grid;gap:4px 12px;grid-template-columns:repeat(3,minmax(0,1fr))}.forge-grid.duo{grid-template-columns:1fr 1fr}.forge-grid>div{min-width:0}.forge-grid select{font-size:13px}
+.f-note{display:block;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--fade)}
+.piece{display:flex;align-items:center;justify-content:space-between;text-align:left;min-width:0;white-space:normal;padding:5px 7px 5px 1px}.piece svg{color:var(--blue)}
+.gearpiece{padding:6px 0}.picklist{height:min(440px,52vh);overflow:auto;padding-right:10px}
+.portrait-head{justify-content:space-between;margin:5px 0 20px}.portrait-head h2{font-size:21px}.portrait-head .glyph{width:52px;height:52px}
+.paint-tabs{flex-wrap:wrap}.face-list{overflow:hidden;padding:0 22px}.face-row{display:grid;grid-template-columns:minmax(131px,1fr) minmax(350px,1.4fr) 32px;gap:15px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.face-row:last-child{border:none}.face-row .icon{opacity:.24}.face-row.editing .icon{color:var(--blue);opacity:1}.face-row.editing b{color:var(--blue)}
+.face-row small{margin-top:2px}.hsv,.sldr{display:flex;align-items:center;gap:12px}.hsv i{width:36px;height:36px;box-shadow:0 0 0 1px #7f7f7f25 inset,0 0 0 3px var(--card),0 0 0 4px var(--line);border-radius:50%;flex:none;margin-right:7px}
+.hsv label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sub);flex:1}
+.hsv input{padding:9px 4px 9px 9px;flex:1;width:60px;color:var(--fg);font-size:14px}.sldr input{flex:1;accent-color:var(--blue);padding:0;cursor:pointer;border:none}.sldr output{min-width:56px;text-align:right;font-weight:560}
+@media(max-width:1150px){.hsv{gap:8px}.hsv label{display:grid;gap:3px}.face-row{grid-template-columns:1fr minmax(290px,1.5fr) 30px}.hsv input{width:100%}.wm{min-width:84px}.tabs button{padding-left:9px;padding-right:9px}}
+

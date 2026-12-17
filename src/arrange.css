@@ -1,0 +1,30 @@
+.sortPanel{display:grid;gap:12px;min-width:0}
+.orderFocus,.orderTo,.deleteAsk{display:flex;gap:9px;align-items:center;min-width:0}
+.orderFocus>b,.orderTo select{flex:1;min-width:0}
+.orderFocus>b{font-size:16px;color:var(--blue)}
+.orderTo>small{margin-right:5px}
+.deleteAsk{flex-wrap:wrap;background:var(--fade);border-radius:14px;padding:14px}
+.deleteAsk small{flex:1;min-width:165px}
+.orderGrid{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(43vh,418px);overflow:auto;padding:3px 6px 3px 2px}
+.orderRow{height:43px;display:flex;align-items:center;gap:10px;text-align:left;padding:0 12px;background:var(--fade);color:var(--fg);border:1px solid transparent;border-radius:11px;min-width:0;cursor:grab}
+.orderRow:active{cursor:grabbing}
+.orderRow span{font-variant-numeric:tabular-nums;color:var(--sub);font-size:12px}
+.orderRow b{flex:1;font-weight:500;text-align:left}
+.orderRow small{font-size:11px;color:var(--sub)}
+.orderRow.vacant{border:1px dashed var(--line);background:transparent;color:var(--mut);cursor:pointer}
+.orderRow.vacant:not(:hover) small{display:none}
+.orderRow:not(:disabled):hover,.orderRow.chosen,.orderRow.drop{background:var(--hover);color:var(--blue)}
+.orderRow.chosen,.orderRow.drop{border-color:var(--blue)}
+.orderRow.protected{cursor:default}
+.supply{background:var(--fade);padding:14px 18px;margin:12px 0;border-radius:14px;line-height:1.8}
+.supply b{color:var(--green)}
+.supply small,details small{display:block}
+details summary{cursor:pointer;color:var(--blue);font-size:12px;padding-top:5px}
+.tool:has(.presetAdd){flex-wrap:wrap}
+.tool:has(.presetAdd) .find{min-width:145px}
+.tool:has(.presetAdd) button{white-space:nowrap}
+.tool:has(.presetAdd) #kind{max-width:130px}
+.presetAdd{white-space:nowrap}
+.sheet footer:has([data-a^="sortOpen"]){flex-wrap:wrap}
+.sheet .supplyError{color:#dc5444}
+
