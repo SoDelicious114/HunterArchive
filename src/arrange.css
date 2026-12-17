@@ -28,3 +28,9 @@ details summary{cursor:pointer;color:var(--blue);font-size:12px;padding-top:5px}
 .sheet footer:has([data-a^="sortOpen"]){flex-wrap:wrap}
 .sheet .supplyError{color:#dc5444}
 
+
+
+.updateTop{display:flex;gap:12px;align-items:center;background:var(--fade);padding:16px;margin:16px 0;border-radius:15px}
+.updateTop small{display:block;color:var(--sub);margin-top:4px}
+.updateNotes{white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;line-height:1.75}
+#releaseProgress{display:block;width:100%;height:12px;accent-color:var(--blue)}

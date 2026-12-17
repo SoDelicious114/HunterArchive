@@ -331,7 +331,7 @@ function review(){
 }
 function settings(){
  modal('设置与存档','<div class="between"><b>界面外观</b>'+btn('theme',document.documentElement.classList.contains('night')?'切换到浅色':'切换到深色','Moon')+'</div><label>本地存档目录</label><div class="summaryBox" style="user-select:text">'+esc(db?.source||'尚未连接')+'</div><div class="row wrap" style="margin-top:12px">'+btn('choose','选择其他目录','FolderOpen')+(db?btn('source','打开当前位置','Folder'):'')+'</div>'+
- '<label>支持范围</label><p>Steam 版《怪物猎人：荒野》三槽位存档。请在游戏退出后编辑。无法确认数据结构或进程状态时将暂停写入。</p><label>本地工具 · 1.6</label><p>非官方独立工具。所有存档数据在本机处理。按 Ctrl + S 检查修改，Ctrl + F 搜索。</p>',btn('dismiss','完成','','blue'));
+ updateButton()+(versionInfo?.base!==versionInfo?.current?btn('updateBack','恢复随附版本 '+esc(versionInfo.base),'Undo2','link'):'')+'<label>支持范围</label><p>Steam 版《怪物猎人：荒野》三槽位存档。请在游戏退出后编辑。无法确认数据结构或进程状态时将暂停写入。</p><label>本地工具 · '+esc(versionInfo?.current)+'</label><p>非官方独立工具。所有存档数据在本机处理。按 Ctrl + S 检查修改，Ctrl + F 搜索。</p>',btn('dismiss','完成','','blue'));
 }
 async function route(a){
  const [key,z,q]=a.split(':'),i=+z;
@@ -339,6 +339,7 @@ async function route(a){
  if(key==='theme'){const n=document.documentElement.classList.toggle('night');localStorage.setItem('theme',n?'dark':'light');shell();if($('.sheet h2')?.textContent==='设置与存档')settings();return}
  if(key==='dismiss'){dismiss();return}
  if(key==='settings'){settings();return}
+ if(key.startsWith('update'))return updateAction(key);
  if(key==='review'){review();return}
  if(key==='choose'||key==='refresh'||key==='forceload'){
   const act=key==='forceload'?z:key==='choose'?'choose':'read';
@@ -443,6 +444,5 @@ window.addEventListener('keydown',ev=>{
 });
 api.closing(()=>{if(!busy)modal('还有待保存的更改','<p>关闭后将放弃 '+pending.size+' 项修改，原存档保持不变。</p>',btn('dismiss','继续编辑','','')+btn('quit','放弃并退出','','red')+btn('review','检查更改','','blue'))});
 document.documentElement.classList.toggle('night',localStorage.getItem('theme')==='dark');
-shell();load();
+api.progress(receiveUpdate);shell();startup();
 window.addEventListener('focus',async()=>{if(db&&!busy)try{const r=await api.call('status');if(r.value&&r.value!==db.game){db.game=r.value;shell()}}catch{}});
-

@@ -3,7 +3,6 @@
   "productName": "猎人档案",
   "description": "怪物猎人 荒野 · 本地存档工作室",
   "main": "main.cjs",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true
 }
-

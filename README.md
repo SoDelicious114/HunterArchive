@@ -1,12 +1,12 @@
 # 猎人档案 · HunterArchive
 
-[**下载 1.6 Windows x64 便携版**](https://github.com/SoDelicious114/HunterArchive/releases/download/v1.6.0/HunterArchive-1.6-Windows-x64.zip)　·　[版本说明与校验值](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.0)　·　[使用手册](readme.txt)
+[**下载 1.6.1 Windows x64 便携版**](https://github.com/SoDelicious114/HunterArchive/releases/download/v1.6.1/HunterArchive-1.6.1-Windows-x64.zip)　·　[版本说明与校验值](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.1)　·　[使用手册](readme.txt)
 
 《怪物猎人：荒野》Steam 版中文存档工具，适用于 Windows x64。可以在写入前检查更改、备份本地进度，并在需要时还原。
 
 ## 下载与使用
 
-在仓库的 **Releases** 打开 **v1.6.0**，下载 **HunterArchive-1.6-Windows-x64.zip**。完整解压后运行 `猎人档案.exe`，保留同目录的运行库、`resources` 和 `locales`。程序未做代码签名。GitHub 自动生成的 Source code 压缩包仅供开发使用。
+在仓库的 **Releases** 打开 **v1.6.1**，下载 **HunterArchive-1.6.1-Windows-x64.zip**。完整解压后运行 `猎人档案.exe`，保留同目录的运行库、`resources` 和 `locales`。程序未做代码签名。GitHub 自动生成的 Source code 压缩包仅供开发使用。
 
 1. 退出游戏并等待 Steam 云同步结束。先独立备份整个 `win64_save` 文件夹。
 2. 启动工具。只找到一个存档目录时会自动读取。多个账号或未找到时，请在「设置与存档」手动选择 `Steam/userdata/<账号>/2246340/remote/win64_save`。
@@ -14,6 +14,14 @@
 4. 调整后先核对本地进度。遇到游戏更新、读取失败或同步冲突时，请保留原始存档和备份。
 
 [详细使用说明](readme.txt) 包含导入、校准调合指令、备份还原和各功能的适用范围。
+
+## 在软件里更新
+
+从 1.6.1 开始，打开 **设置与存档 → 检查更新**，阅读版本说明，再点 **下载并校验 → 立即重启**。更新无需登录 GitHub，也不需要加载存档。更新只在手动检查时访问 GitHub，未保存的修改需要先处理。
+
+- **正在用 1.6 或更早版本**　请先完整解压一次 1.6.1 便携包并运行新版程序。原来的程序没有内置更新入口。[下载旧版 1.6](https://github.com/SoDelicious114/HunterArchive/releases/tag/v1.6.0)
+- **从 1.6.1 开始**　同一运行库下只需下载签名应用包，软件会检查 GitHub 返回的 SHA-256 和内置公钥对应的 Ed25519 签名。请勿手动运行 `.hau` 文件。
+- **启动与回退**　更新版本按程序所在路径分别保存在 `%LOCALAPPDATA%\HunterArchive\versions`。新版界面成功启动后才正式启用。可以在设置中恢复随附版本。更换程序路径或升级运行库时，请使用完整便携包。
 
 ## 能做什么
 
@@ -50,7 +58,9 @@ python setup.py "D:\Downloads\electron-v43.3.0-win32-x64.zip"
 python package.py
 ```
 
-产物位于 `dist/`。重新打包前请先移走原来的 `dist/`。仅在需要重新展开运行库时移走 `runtime/`。在已准备运行库的目录执行 `runtime\electron.exe src` 可运行源码。测试可用 Node.js 22 或更高版本运行 `node --test tests/public.cjs`，不需要游戏存档。
+产物位于 `dist/`。重新打包前请先移走原来的 `dist/`。仅在需要重新展开运行库时移走 `runtime/`。在已准备运行库的目录执行 `runtime\electron.exe src` 可运行源码。测试可用 Node.js 22 或更高版本运行 `node --test tests/public.cjs tests/update.cjs`，不需要游戏存档。
+
+[维护者发版流程](PUBLISHING.md) 说明了兼容的更新包格式、签名和发布顺序。
 
 ## 致谢
 
