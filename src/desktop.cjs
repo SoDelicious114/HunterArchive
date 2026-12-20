@@ -1,10 +1,12 @@
 'use strict';
 const {app,BrowserWindow,ipcMain,dialog,shell,session}=require('electron'),path=require('node:path'),fs=require('node:fs');
 const Gallery=require('./gallery.cjs'),Pics=require('./pictures.cjs');
-const {Vault,detect,gameState}=require('./storage.cjs');
+const {Vault,gameState}=require('./storage.cjs');
+const {HunterFinder}=require('./finder.cjs');
 const {controller,home}=require('./update.cjs');
 module.exports=function start({dataRoot,version,base,cache,ready,failed}){
 const updater=controller(version,cache);
+const finder=new HunterFinder(dataRoot);
 let win,vault,closing=false,dirty=false,working=false;
 app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
 function fail(e){
@@ -26,16 +28,29 @@ async function invoke(action,value){
   closing=true;setImmediate(()=>{app.relaunch();app.quit()});return true
  }
  if(action==='status')return gameState();
- if(action==='read'||action==='choose'){
-  let root=vault?.dir;
-  if(action==='choose'){
-   const result=await dialog.showOpenDialog(win,{title:'选择本作 win64_save 目录',properties:['openDirectory'],defaultPath:root});
-   if(result.canceled)return null;root=result.filePaths[0];
-  }else if(!root)root=detect();
-  if(!root)throw Error('未能定位唯一的 Steam 存档。请选择 2246340 下的 win64_save 文件夹。');
-  const next=new Vault(root,dataRoot);const data=next.load(action==='read'&&root===vault?.dir?vault.slot:null);vault=next;return data;
+ if(action==='findHunters')return finder.scan();
+ if(action==='choose'){
+  if(dirty)throw Error('请先保存或撤销当前更改，再选择其他目录。');
+  const result=await dialog.showOpenDialog(win,{title:'选择包含 data001Slot.bin 的 win64_save 文件夹',properties:['openDirectory'],defaultPath:vault?.dir});
+  if(result.canceled)return null;
+  return finder.scan(result.filePaths[0]);
+ }
+ if(action==='openHunter'){
+  if(dirty)throw Error('请先保存或撤销当前更改，再切换角色。');
+  const next=finder.select(value);
+  vault=next.vault;return next.data;
+ }
+ if(action==='copyPath'){
+  const dir=value===null?vault?.dir:finder.resolve(value).dir;
+  if(!dir)throw Error('请先选择存档目录。');
+  require('electron').clipboard.writeText(dir);return true;
  }
  if(!vault)throw Error('请先读取本作存档。');
+ if(action==='read'){
+  const next=new Vault(vault.dir,dataRoot),data=next.load(vault.slot);
+  if(data.slot!==vault.slot)throw Error('原槽位已清空，请前往「所有角色」重新选择猎人。');
+  vault=next;return data;
+ }
  if(action==='select')return vault.select(value);
  if(action==='historySource')return vault.prepareHistory(value);
  if(action==='transfer')return vault.transfer(value);

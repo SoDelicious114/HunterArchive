@@ -16,29 +16,28 @@ function sourceId(value){
  let n=BigInt(s);if(s.length===17)n-=0x0110000100000000n;
  return n>0n&&n<=0xffffffffn?Number(n):null
 }
-function detect(){
+function steamRoots(){
  const roots=[path.join(process.env['ProgramFiles(x86)']||'C:/Program Files (x86)','Steam')];
+ if(process.env.ProgramFiles)roots.push(path.join(process.env.ProgramFiles,'Steam'));
  try{const key=exe('reg.exe',['query','HKCU\\Software\\Valve\\Steam','/v','SteamPath']).match(/REG_SZ\s+([^\n\r]+)/);if(key)roots.unshift(key[1].trim())}catch{}
- const found=new Map();
- for(const base of roots)try{
-  const dir=path.join(base,'userdata');
-  for(const id of fs.readdirSync(dir).filter(t=>/^\d{4,10}$/.test(t))){
-   const folder=path.join(dir,id,'2246340','remote','win64_save');
-   if(fs.existsSync(path.join(folder,target)))found.set(path.resolve(folder).toLowerCase(),folder);
-  }
- }catch{}
- // 只在结果唯一时自动读取。多个账号由使用者手动选择。
- return found.size===1?found.values().next().value:null;
+ return roots;
 }
 const readFile=(dir,k)=>{const p=path.join(dir,k),st=fs.lstatSync(p);guard(st.isFile()&&!st.isSymbolicLink()&&st.size>0&&st.size<33554432,'存档文件类型或容量异常。');return fs.readFileSync(p)};
 const writeNew=(p,b)=>{fs.writeFileSync(p,b,{flag:'wx',flush:true});guard(sha(fs.readFileSync(p))===sha(b),'文件写入复核异常。')};
 class Vault{
  constructor(dir,base,game=gameState){
   this.dir=path.resolve(dir);this.game=game;this.slot=null;this.external=null;
-  const match=this.dir.replaceAll('\\','/').match(/\/userdata\/(\d{4,10})\/2246340\/remote\/win64_save$/i);
-  guard(match,'请选中 Steam 的 userdata 下，本作 2246340 / remote / win64_save 文件夹。');
+  const match=this.dir.replaceAll('\\','/').match(/\/userdata\/([1-9]\d{0,9})\/2246340\/remote\/win64_save$/i);
+  guard(match&&sourceId(match[1]),'请选中 Steam 的 userdata 下，本作 2246340 / remote / win64_save 文件夹。');
   this.account=Number(match[1]);this.backupDir=path.resolve(base,'Backups',match[1]);
   guard(!this.backupDir.toLowerCase().startsWith(this.dir.toLowerCase()),'备份必须位于独立目录。');
+ }
+ preview(){
+  // 只读角色摘要，选定猎人后才加载相册、物品库和备份。
+  guard(!fs.lstatSync(this.dir).isSymbolicLink(),'不支持目录链接。');
+  const data=readFile(this.dir,target);
+  const slots=S.list(open(data,this.account)).filter(s=>s.active).map(({i,name,cat,rank})=>({i,name,cat,rank}));
+  return {slots,hash:sha(data),time:fs.statSync(path.join(this.dir,target)).mtimeMs};
  }
  snapshot(){
   guard(!fs.lstatSync(this.dir).isSymbolicLink(),'不支持目录链接。');
@@ -170,4 +169,4 @@ class Vault{
  apply(changes){this.safe();const a=this.current();return this.commit(edit(a.buffers[0],this.account,changes,this.slot),'编辑前备份')}
  restore(id){this.safe();const b=this.verifyBackup(id);this.current();return this.commit(b.buffers[0],'还原前备份',null)}
 }
-module.exports={sourceId,Vault,gameState,detect,files};
+module.exports={sourceId,Vault,gameState,steamRoots,files};

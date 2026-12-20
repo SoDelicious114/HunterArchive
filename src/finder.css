@@ -1,0 +1,32 @@
+.hunterFinder{max-width:1160px;margin:auto}
+.finderBanner{padding:23px 28px;color:white;border-radius:var(--radius);background:linear-gradient(90deg,#101f30f5 1%,#142840cc 36%,#10233a13 82%),url(hunt.png) center 46%/cover}
+.finderBanner small{font-size:10px;font-weight:650;letter-spacing:1.8px;color:#c7daef}
+.finderBanner h2{font-size:25px;line-height:1.5;margin:5px 0 3px}
+.finderBanner p{color:#eff6ff;font-size:13px;overflow-wrap:anywhere}
+.finderTools,.hunterInput,.hunterRow,.hunterLabel,.hunterCat,.saveLocation,.sourceBar,.finderIssue{display:flex;align-items:center;gap:10px}
+.finderTools{margin:18px 0 16px;flex-wrap:wrap}
+.finderTools button,.hunterRow button{font-size:13px;min-height:36px}
+.finderTools .btn,.hunterInput{background:var(--card);box-shadow:var(--shadow)}
+.hunterInput{flex:1;min-width:210px;border-radius:11px;padding-left:13px;color:var(--sub);gap:0}
+.hunterInput input,.sheet .hunterInput input{flex:1;color:var(--fg);background:none}
+.hunterGroup{padding:17px 21px 7px;margin:0 0 14px}
+.hunterGroup .saveLocation{margin:3px 0 8px}
+.saveLocation{min-width:0;flex:1;color:var(--sub);gap:6px}
+.saveLocation .icon{width:29px;height:29px;flex:none}
+.saveAddress{user-select:text;overflow-wrap:anywhere;font-size:12px;color:var(--sub);line-height:1.55}
+.sourceBar{font-size:12px;margin:0 2px 12px;max-width:1500px;margin-inline:auto}
+.sourceBar>b,.sourceBar>.link{flex:none;font-size:12px}
+.hunterRow{border-top:1px solid var(--line);padding:10px 0;gap:18px}
+.hunterNumber{font-size:12px;color:var(--sub);background:var(--fade);padding:5px 9px;border-radius:7px;white-space:nowrap}
+.hunterLabel,.hunterCat{flex:1;min-width:0;overflow-wrap:anywhere}
+.hunterLabel span{font-size:12px;font-weight:600;color:var(--green);white-space:nowrap}
+.hunterCat{font-size:13px;color:var(--sub);gap:7px}
+.hunterRow button{color:var(--blue);flex-direction:row-reverse}
+.hunterRow .light{color:var(--green);background:color-mix(in srgb,var(--green) 9%,var(--card));flex-direction:row}
+.finderIssue{padding:10px 0;font-size:13px;color:var(--fg)}
+.finderIssue svg{color:#d2812f}
+.folderHelp{font-size:13px;color:var(--sub);margin-top:18px}
+.folderHelp summary{cursor:pointer;width:fit-content}
+.pathHint{padding:15px 17px;border-radius:13px;background:var(--fade);margin-top:12px;font-size:13px}
+.pathHint p{margin:4px 0 8px;font-size:12px}
+.pathHint .saveAddress{color:var(--fg)}

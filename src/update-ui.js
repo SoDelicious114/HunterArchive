@@ -55,6 +55,6 @@ async function startup(){
  const info=await api.call('updateInfo');
  if(!info.value)throw Error('无法读取当前版本');
  versionInfo=info.value;
- await load();
+ await findHunters('startup');
  api.window('updatedReady')
 }

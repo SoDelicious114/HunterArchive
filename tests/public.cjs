@@ -3,28 +3,67 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
-const vm = require('node:vm');
+const os = require('node:os');
+const {HunterFinder}=require('../src/finder.cjs');
 const supply = require('../src/supply.js');
 
-function detect(ids) {
-  const source = fs.readFileSync(path.join(__dirname, '../src/storage.cjs'), 'utf8');
-  const directory = path.join('mock', 'Steam');
-  const context = {
-    module: {exports:{}},
-    process: {env:{'ProgramFiles(x86)':'mock'}},
-    require: name => {
-      if (name==='node:path') return path;
-      if (name==='node:fs') return {readdirSync:()=>ids,existsSync:()=>true};
-      return {};
-    }
-  };
-  vm.runInNewContext(source,context);
-  return context.module.exports.detect();
+function sandbox(t){
+ const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'hunter-finder-'));
+ t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));
+ const base=path.join(tmp,'Steam'),rows=new Map();
+ function put(id,indices,root=base){
+  const dir=path.join(root,'userdata',id,'2246340','remote','win64_save');
+  fs.mkdirSync(dir,{recursive:true});
+  for(const file of ['data001Slot.bin','data00-1.bin'])fs.writeFileSync(path.join(dir,file),'fixture');
+  rows.set(dir,{hash:'h'+id,time:100,slots:indices.map(i=>({i,name:'同名猎人',cat:'随从',rank:30+i}))});
+  return dir;
+ }
+ const finder=new HunterFinder(tmp,{roots:()=>[base,base.toUpperCase()],create:dir=>({
+  dir,preview(){if(rows.get(dir).fail)throw Error('bad');return rows.get(dir)},
+  load(slot){return {source:dir,slot:rows.get(dir).fallback??slot,hash:rows.get(dir).hash}}
+ })});
+ return {put,finder,base,rows,tmp};
 }
-test('不读取真实 Steam 目录，只在唯一命中时自动选择',()=>{
-  assert.equal(detect([]),null);
-  assert.equal(detect(['10001','10002']),null);
-  assert.equal(detect(['10001','invalid']),path.join('mock','Steam','userdata','10001','2246340','remote','win64_save'));
+test('默认检索所有账号和槽位，只自动进入唯一目录的唯一角色',t=>{
+ const {put,finder,base}=sandbox(t);
+ const none=finder.scan();assert.equal(none.single,null);
+ assert.deepEqual(none.hints,[path.join(base,'userdata','<Steam 数字账号>','2246340','remote','win64_save')]);
+ put('invalid',[0]);put('0',[0]);put('4294967296',[0]);
+ const a=put('10001',[2]);const one=finder.scan();
+ assert.equal(one.groups.length,1);assert.equal(one.single.slot,2);
+ assert.equal(finder.select(one.single).data.source,a);
+ put('10001',[0,2]);assert.equal(finder.scan().single,null);
+ const b=put('10002',[1]);const two=finder.scan();
+ assert.equal(two.single,null);assert.equal(two.groups.length,2);
+ assert.deepEqual(two.groups.map(g=>g.slots.map(s=>s.i)),[[0,2],[1]]);
+ assert.equal(finder.select({id:two.groups[1].id,slot:1}).data.source,b);
+ assert.equal(two.groups[0].account,'10001');
+ assert.equal(two.groups[1].dir,b);
+});
+test('无效目录不影响正常账号，路径提示与手动加入目录均保留',t=>{
+ const {put,finder,tmp,rows}=sandbox(t);
+ const bad=put('99999',[0]);rows.get(bad).fail=true;
+ const empty=put('77777',[]),missing=put('10101',[0]);
+ fs.unlinkSync(path.join(missing,'data00-1.bin'));
+ const manual=put('10101',[2],path.join(tmp,'Steam & 自定义'));
+ const x=finder.scan(manual);
+ assert.equal(x.groups.length,4);
+ assert.match(x.groups.find(g=>g.dir===bad).issue,/读取失败/);
+ assert.match(x.groups.find(g=>g.dir===empty).issue,/均为空/);
+ const m=x.groups.find(g=>g.dir===missing);assert.match(m.issue,/data00-1/);
+ assert.throws(()=>finder.select({id:m.id,slot:0}),/有效角色/);
+ assert.equal(finder.select(x.single).data.source,manual);
+ assert.equal(finder.scan().groups.length,4);
+});
+test('过期目录、伪造路径、空槽、文件变化与回退到其他槽位均不可切换',t=>{
+ const {put,finder,rows}=sandbox(t);
+ const a=put('10001',[1]);const old=finder.scan().single;
+ const cur=finder.scan().single;
+ assert.throws(()=>finder.select(old),/重新检索/);
+ assert.throws(()=>finder.select({id:a,slot:1}),/重新检索/);
+ assert.throws(()=>finder.select({id:cur.id,slot:2}),/有效角色/);
+ rows.get(a).fallback=0;assert.throws(()=>finder.select(cur),/已变化/);
+ rows.get(a).fallback=1;rows.get(a).hash='new';assert.throws(()=>finder.select(cur),/已变化/);
 });
 function fixture(){
   return {

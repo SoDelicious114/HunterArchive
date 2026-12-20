@@ -6,10 +6,10 @@ const glyph=(n,c='#337aec',sz=20)=>'<span class="glyph" style="--tone:'+c+'">'+i
 const btn=(a,text,icon='',cls='btn',extra='')=>'<button class="'+cls+'" data-a="'+a+'" '+extra+'>'+(icon?ico(icon,16):'')+text+'</button>';
 const ib=(a,icon,title)=>btn(a,'',icon,'icon','title="'+esc(title)+'" aria-label="'+esc(title)+'"');
 const pad=n=>String(n).padStart(2,'0'),num=n=>Number(n).toLocaleString('zh-CN'),date=(n,full=false)=>{const d=new Date(n);return (full?d.getFullYear()+'-':'')+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+(full?':'+pad(d.getSeconds()):'')};
-const group={honor:['荣誉与档案','Crown'],records:['狩猎记录','ChartNoAxesCombined'],slots:['角色槽位','SquareStack'],gallery:['造型图鉴','BookOpen'],face:['猎人外貌','Palette'],forge:['装备加工屋','Hammer'],home:['猎人概览','LayoutDashboard'],item:['道具箱','PackageOpen'],gem:['装饰品','Gem'],look:['装备幻化','Shirt'],gear:['装备预设','Swords'],bag:['道具预设','Backpack'],wheel:['快捷轮盘','Aperture'],auto:['自动调合','FlaskConical'],backup:['备份与还原','History']};
+const group={hunters:['所有角色','Search'],honor:['荣誉与档案','Crown'],records:['狩猎记录','ChartNoAxesCombined'],slots:['角色槽位','SquareStack'],gallery:['造型图鉴','BookOpen'],face:['猎人外貌','Palette'],forge:['装备加工屋','Hammer'],home:['猎人概览','LayoutDashboard'],item:['道具箱','PackageOpen'],gem:['装饰品','Gem'],look:['装备幻化','Shirt'],gear:['装备预设','Swords'],bag:['道具预设','Backpack'],wheel:['快捷轮盘','Aperture'],auto:['自动调合','FlaskConical'],backup:['备份与还原','History']};
 const color={素材:'#387ad6',弹药:'#d48129',消耗品:'#18997b',兑换品:'#9465cf',防具:'#347bc6',武器:'#955bdd',随从:'#d2802c'};
 const icon={素材:'Boxes',弹药:'Crosshair',消耗品:'FlaskConical',兑换品:'Coins',防具:'Shirt',武器:'Swords',随从:'Cat'};
-let db=null,view='home',query='',filter='全部',mode='',page=0,pending=new Map(),toastTimer,busy=false,draft=null,rows=[],items,gems,loadErr='',limit=38;
+let db=null,view='hunters',query='',filter='全部',mode='',page=0,pending=new Map(),toastTimer,busy=false,draft=null,rows=[],items,gems,limit=38;
 const G=(key,orig)=>pending.get(key)?.value??orig;
 const opt=(v,text,s)=>'<option value="'+esc(v)+'" '+(String(v)===String(s)?'selected':'')+'>'+esc(text)+'</option>';
 const input=(id,type,value,extra='')=>'<input id="'+id+'" type="'+type+'" value="'+esc(value)+'" '+extra+'>';
@@ -32,12 +32,12 @@ function sync(){
 function shell(){
  const night=document.documentElement.classList.contains('night');
  $('#bar').innerHTML='<small>'+ico('HardDrive',14)+'STEAM　/　MONSTER HUNTER WILDS</small>'+ib('theme',night?'Sun':'Moon',night?'浅色外观':'深色外观')+ib('min','Minus','最小化')+ib('max','Square','切换窗口大小')+ib('close','X','关闭');
- const nav=k=>btn('go:'+k,group[k][0]+([...pending.keys()].some(q=>q.startsWith(k+':')||presetDirty(k,q)||k==='records'&&recordChange(q)||k==='honor'&&hChange(q)||(k==='home'&&(q.startsWith('stat:')||q.startsWith('name:'))))?'<i class="navdot"></i>':''),group[k][1],k===view?'active':'',(!db&&k!=='home')?'disabled':'');
+ const nav=k=>btn('go:'+k,group[k][0]+([...pending.keys()].some(q=>q.startsWith(k+':')||presetDirty(k,q)||k==='records'&&recordChange(q)||k==='honor'&&hChange(q)||(k==='home'&&(q.startsWith('stat:')||q.startsWith('name:'))))?'<i class="navdot"></i>':''),group[k][1],k===view?'active':'',(!db&&k!=='hunters')?'disabled':'');
  const cap=s=>'<div class="navcap">'+s+'</div>';
- $('#nav').innerHTML=nav('home')+nav('records')+nav('honor')+nav('slots')+nav('face')+nav('gallery')+cap('物品管理')+['item','gem','look','forge'].map(nav).join('')+cap('狩猎配置')+['gear','bag','wheel','auto'].map(nav).join('')+cap('存档管理')+nav('backup');
+ $('#nav').innerHTML=nav('hunters')+nav('home')+nav('records')+nav('honor')+nav('slots')+nav('face')+nav('gallery')+cap('物品管理')+['item','gem','look','forge'].map(nav).join('')+cap('狩猎配置')+['gear','bag','wheel','auto'].map(nav).join('')+cap('存档管理')+nav('backup');
  $('#sidefoot').innerHTML='<button data-a="settings">'+glyph('Settings2','#627793',17)+'<div class="grow ell">设置与存档<small>'+(db?esc(displayName(0))+' · '+slotTitle(db.slot):'本机 Steam')+'</small></div>'+ico('ChevronRight',15)+'</button>';
  const state=db?.game==='idle'?'游戏已退出':db?.game==='running'?'游戏运行中':'进程待确认';
- $('#head').innerHTML='<h1>'+group[view][0]+'</h1><div class="actions">'+(db?'<span class="indicator '+(db.game==='idle'?'':'warn')+'">'+state+'</span>':'')+ib('refresh','RefreshCw','重新读取存档')+btn('review',pending.size?'查看更改 · '+pending.size:'保存更改','Save','blue',pending.size?'':'disabled')+'</div>';
+ $('#head').innerHTML='<h1>'+group[view][0]+'</h1><div class="actions">'+(db?'<span class="indicator '+(db.game==='idle'?'':'warn')+'">'+state+'</span>':'')+(view==='hunters'?'':ib('refresh','RefreshCw','重新读取存档'))+btn('review',pending.size?'查看更改 · '+pending.size:'保存更改','Save','blue',pending.size?'':'disabled')+'</div>';
 }
 function modal(title,body,foot='',wide=false){
  $('#layer').innerHTML='<div class="sheet '+(wide?'wide':'')+'" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="ct"><h2>'+esc(title)+'</h2>'+ib('dismiss','X','关闭')+'</div><div class="sc">'+body+'</div>'+(foot?'<footer>'+foot+'</footer>':'')+'</div>';
@@ -51,26 +51,27 @@ async function request(action,payload,text){
  try{const r=await api.call(action,payload);if(r.error)throw Error(r.error);return r.value}
  finally{busy=false;$('#wait').hidden=true}
 }
-async function load(action='read',payload=null){
- const text=({select:'正在切换角色…',transfer:'备份并核对三个角色槽…',read:'正在核对本机存档…',choose:'请选择 win64_save 文件夹',save:'备份、保存并重新校验…',restore:'正在备份当前进度并还原…'})[action];
+async function load(action,payload=null){
+ const text=({select:'正在切换角色…',transfer:'备份并核对三个角色槽…',read:'正在核对本机存档…',openHunter:'正在读取选定的猎人…',save:'备份、保存并重新校验…',restore:'正在备份当前进度并还原…'})[action];
  try{
  const next=await request(action,payload,text);if(!next)return;
  db=next;photoState=null;externalSource=null;lastCode='';photoCache.clear();
- if(action==='select'||action==='transfer'){view='slots';filter='全部';page=0;query='';mode=''}
+ if(action==='openHunter'||action==='select'||action==='transfer'){view=action==='openHunter'?'home':'slots';$('#body').scrollTop=0;filter='全部';page=0;query='';mode=''}
  items=new Map(db.items.map(x=>[x.id,x]));
  for(const r of db.recipes)if(db.craft.includes(r.id))items.set(10000+r.id,{id:10000+r.id,name:'调合·'+items.get(r.result).name,recipe:r});gems=new Map(db.gems.map(x=>[x.id,x]));pending.clear();startLayout();dismiss();sync();draw();
  if(action==='transfer'||action==='select')toast((action==='transfer'?'已备份并写入':'当前编辑')+slotTitle(db.slot)+' · '+db.stats.name);
+ if(action==='save'&&view==='hunters')await findHunters();
  if(action==='save'||action==='restore')toast(action==='save'?'已备份原档，写入并回读校验通过':'已还原角色进度，原进度已备份');
- }catch(e){if(!db){loadErr=e.message;draw()}else toast(e.message)}
+ }catch(e){if(action==='openHunter'){finderError=e.message;draw()}else toast(e.message)}
 }
 function move(k){if(k==='honor')return hMove('scale');view=k;page=0;query='';filter='全部';mode='';draw();$('#body').scrollTop=0}
 function draw(){
  shell();const area=$('#body');
- if(!db){area.innerHTML=empty('选择本地存档',loadErr||'等待连接 Steam 存档。','FolderOpen',btn('choose','选择存档目录','FolderOpen','blue'));return}
- if(view==='home')area.innerHTML=home();
+ if(view==='hunters'||!db){area.innerHTML=hunterFinder();return}
+ if(view==='home')area.innerHTML=sourceBar()+home();
  else if(view==='honor'){area.innerHTML=honorPage();hResults()}
  else if(view==='records'){area.innerHTML=recordPage();recList()}
- else if(view==='slots')area.innerHTML=slotView();
+ else if(view==='slots')area.innerHTML=sourceBar()+slotView();
  else if(view==='face'){area.innerHTML=headlinePhoto()+facePage();fillPhotos()}
  else if(view==='gallery'){area.innerHTML=galleryPage();fillPhotos()}
  else if(view==='forge'){area.innerHTML=workHeader();forgeResults()}
@@ -330,7 +331,7 @@ function review(){
  btn('discard','撤销全部','','red')+'<div class="grow"></div>'+(blocked?btn('dismiss','返回修改'):buttons('commit','备份并保存')),true);
 }
 function settings(){
- modal('设置与存档','<div class="between"><b>界面外观</b>'+btn('theme',document.documentElement.classList.contains('night')?'切换到浅色':'切换到深色','Moon')+'</div><label>本地存档目录</label><div class="summaryBox" style="user-select:text">'+esc(db?.source||'尚未连接')+'</div><div class="row wrap" style="margin-top:12px">'+btn('choose','选择其他目录','FolderOpen')+(db?btn('source','打开当前位置','Folder'):'')+'</div>'+
+ modal('设置与存档','<div class="between"><b>界面外观</b>'+btn('theme',document.documentElement.classList.contains('night')?'切换到浅色':'切换到深色','Moon')+'</div><label>本地存档目录</label>'+(db?directoryLine(db.source):locationHint())+'<div class="row wrap" style="margin-top:12px">'+btn('go:hunters','所有角色','Search','light')+btn('choose','选择存档目录','FolderOpen')+'</div>'+
  updateButton()+(versionInfo?.base!==versionInfo?.current?btn('updateBack','恢复随附版本 '+esc(versionInfo.base),'Undo2','link'):'')+'<label>支持范围</label><p>Steam 版《怪物猎人：荒野》三槽位存档。请在游戏退出后编辑。无法确认数据结构或进程状态时将暂停写入。</p><label>本地工具 · '+esc(versionInfo?.current)+'</label><p>非官方独立工具。所有存档数据在本机处理。按 Ctrl + S 检查修改，Ctrl + F 搜索。</p>',btn('dismiss','完成','','blue'));
 }
 async function route(a){
@@ -341,10 +342,14 @@ async function route(a){
  if(key==='settings'){settings();return}
  if(key.startsWith('update'))return updateAction(key);
  if(key==='review'){review();return}
- if(key==='choose'||key==='refresh'||key==='forceload'){
-  const act=key==='forceload'?z:key==='choose'?'choose':'read';
-  if(pending.size&&key!=='forceload'){modal('放弃待保存的更改？','<p>重新读取会丢弃当前 '+pending.size+' 项更改。</p>',buttons('forceload:'+act,'重新读取'));return}
-  return load(act)
+ if((key==='go'&&z==='hunters')||key==='rescan')return findHunters();
+ if(key==='choose')return findHunters('manual');
+ if(key==='openHunter'){checkPending();return load('openHunter',{id:i,slot:+q})}
+ if(key==='copyPath'){await request('copyPath',z===undefined?null:i,'正在复制路径…');toast('已复制存档路径');return}
+ if(key==='clearHunterQuery'){hunterQuery='';draw();$('#hunterQuery').focus();return}
+ if(key==='refresh'||key==='forceload'){
+  if(pending.size&&key!=='forceload'){modal('放弃待保存的更改？','<p>重新读取会丢弃当前 '+pending.size+' 项更改。</p>',buttons('forceload','重新读取'));return}
+  return load('read')
  }
  if(!db)return;
  if(['bench','smith','makeEquip','tune','calibrate','faceundo','pickGear','wear','backGear'].includes(key))return workshopRoute(key,z,q);
@@ -401,6 +406,7 @@ document.addEventListener('click',ev=>{if(busy)return;const b=ev.target.closest(
 document.addEventListener('input',e=>{
  const el=e.target;hInput(el);recordInput(el);markNameInput(el);if(el.id==='findGear')pieceResults(el.value);
  if(el.dataset.face!==undefined)faceInput(el);
+ if(el.id==='hunterQuery'){hunterQuery=el.value;$('#hunterResults').innerHTML=hunterResults();return}
  if(el.id==='query'){query=el.value;page=0;showResults()}
  if(el.dataset.qty&&el.value&&el.checkValidity()&&Number.isInteger(+el.value)){
   const x=(view==='item'?items:gems).get(+el.dataset.qty);
@@ -440,7 +446,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='Enter'&&['value','bulkval'].includes(ev.target.id)){$('.sheet footer .blue')?.click();return}
  if($('.sheet'))return;
  if(ev.ctrlKey&&ev.key.toLowerCase()==='s'){ev.preventDefault();if(document.activeElement?.dataset?.qty)document.activeElement.blur();review()}
- if(ev.ctrlKey&&ev.key.toLowerCase()==='f'){ev.preventDefault();($('#hQuery')||$('#recordSearch')||$('#query'))?.focus()}
+ if(ev.ctrlKey&&ev.key.toLowerCase()==='f'){ev.preventDefault();($('#hunterQuery')||$('#hQuery')||$('#recordSearch')||$('#query'))?.focus()}
 });
 api.closing(()=>{if(!busy)modal('还有待保存的更改','<p>关闭后将放弃 '+pending.size+' 项修改，原存档保持不变。</p>',btn('dismiss','继续编辑','','')+btn('quit','放弃并退出','','red')+btn('review','检查更改','','blue'))});
 document.documentElement.classList.toggle('night',localStorage.getItem('theme')==='dark');
